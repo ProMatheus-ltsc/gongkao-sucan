@@ -1,1 +1,0 @@
-var e=``+new URL(`../img/qty_2377224_stem_0.png`,import.meta.url).href;export{e as t};

@@ -1,1 +1,0 @@
-var e=``+new URL(`../img/cube_19526329_0.png`,import.meta.url).href,t=``+new URL(`../img/cube_19526329_1.png`,import.meta.url).href,n=``+new URL(`../img/cube_19526329_2.png`,import.meta.url).href,r=``+new URL(`../img/cube_19526329_3.png`,import.meta.url).href;export{e as i,n,t as r,r as t};
