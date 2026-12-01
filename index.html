@@ -4,7 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>公考加油站 · 行测与申论课件</title>
-  <meta name="description" content="行测与申论课件总入口：资料分析速算、图形推理已上线，其余模块按题型预留。" />
+  <meta name="description" content="行测与申论课件总入口：资料分析速算、图形推理、申论大作文已上线，其余模块按题型预留。" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#0f1a30" />
+  <meta name="color-scheme" content="dark" />
   <style>
     :root {
       --ink: #0f1a30;
@@ -258,6 +263,129 @@
       color: var(--muted);
     }
 
+    .kicker {
+      margin-top: 18px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--muted2);
+    }
+
+    .kicker + h2 { margin-top: 8px; }
+
+    /* ---------- 主推课件 ---------- */
+
+    .card.feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.9fr);
+      align-items: stretch;
+      margin-top: 18px;
+      padding: 32px;
+      border-color: rgba(232, 163, 61, 0.4);
+      background:
+        radial-gradient(560px 260px at 96% 0%, rgba(232, 163, 61, 0.14), transparent 62%),
+        linear-gradient(180deg, rgba(26, 42, 72, 0.96), rgba(18, 30, 54, 0.96));
+    }
+
+    .card.feature:hover,
+    .card.feature:focus-visible {
+      border-color: var(--amber);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+    }
+
+    .card.feature::after { display: none; }
+
+    .feature-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .feature-side {
+      display: grid;
+      align-content: center;
+      gap: 16px;
+      padding-left: 28px;
+      border-left: 1px dashed rgba(74, 92, 130, 0.55);
+    }
+
+    .stat {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .stat b {
+      flex: 0 0 auto;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat b.sm {
+      font-size: 19px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .stat span {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ---------- 单课件区块 ---------- */
+
+    .card.solo {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 30px;
+      padding: 30px;
+      align-items: stretch;
+    }
+
+    .solo-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .solo-index {
+      margin: 0;
+      padding: 0 0 0 26px;
+      border-left: 1px dashed rgba(74, 92, 130, 0.55);
+      list-style: none;
+      display: grid;
+      align-content: center;
+      gap: 12px;
+    }
+
+    .solo-index .cap {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--muted2);
+      margin-bottom: 2px;
+    }
+
+    .solo-index .ix {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13.5px;
+      color: #dbe4f3;
+    }
+
+    .solo-index .ix span {
+      flex: 0 0 auto;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+    }
+
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -324,6 +452,13 @@
       opacity: 0.55;
     }
 
+    .card.reserved .num.code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      opacity: 0.8;
+    }
+
     .badge {
       font-size: 10px;
       letter-spacing: 0.1em;
@@ -372,8 +507,9 @@
 
     .order {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 8px 12px;
       margin-top: 22px;
       font-size: 12px;
       color: var(--muted2);
@@ -382,7 +518,8 @@
     .order b { color: var(--amber); font-weight: 700; }
 
     .order .line {
-      flex: 1;
+      flex: 1 1 40px;
+      min-width: 40px;
       height: 1px;
       background: var(--line);
     }
@@ -510,6 +647,28 @@
     @media (max-width: 900px) {
       .modules,
       .modules.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .card.feature,
+      .card.solo {
+        grid-template-columns: 1fr;
+        padding: 26px;
+      }
+
+      .feature-side,
+      .solo-index {
+        padding: 18px 0 0;
+        border-left: none;
+        border-top: 1px dashed rgba(74, 92, 130, 0.55);
+      }
+
+      .feature-side {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 18px;
+      }
+
+      .stat { display: block; }
+      .stat b { display: block; margin-bottom: 4px; }
+      .solo-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 760px) {
@@ -525,6 +684,8 @@
       .live { padding: 16px; }
       h1 { font-size: 38px; }
       .num { font-size: 38px; }
+      .feature-side { grid-template-columns: 1fr; }
+      .solo-index { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -533,7 +694,7 @@
     <header>
       <div class="eyebrow">公考加油站 · 行测 × 申论</div>
       <h1>备考双线</h1>
-      <p class="lead">行测拼速度，申论拼结构。资料分析速算与图形推理已上线，全部基于你的真实错题；其余模块按题型预留入口，后续逐个补齐。</p>
+      <p class="lead">行测拼速度，申论拼结构。资料分析速算四讲、图形推理与申论大作文已上线，全部基于真实错题与真题；其余模块按题型预留入口，后续逐个补齐。</p>
       <div class="meta">
         <span>行测 5 模块</span>
         <span>申论 5 题型</span>
@@ -553,14 +714,15 @@
       </div>
 
       <div class="live">
-        <div class="live-label">资料分析 · 已上线</div>
+        <div class="live-label">资料分析 · 速算四讲</div>
 
         <div class="cards">
           <a class="card" href="./difference/">
             <div class="card-top">
               <div class="num">01</div>
-              <div class="pages">19 页 · 交互版</div>
+              <div class="pages">24 页 · 交互版</div>
             </div>
+            <div class="kicker">资料分析 · 第 1 讲</div>
             <h2>多项求差</h2>
             <p>从「一项一项减」到「先分组、再求差」：连减分组、基准数、尾数校验，以及差值比较与复合差。</p>
             <ul class="tags">
@@ -575,8 +737,9 @@
           <a class="card" href="./multiplication/">
             <div class="card-top">
               <div class="num">02</div>
-              <div class="pages">19 页 · 交互版</div>
+              <div class="pages">26 页 · 交互版</div>
             </div>
+            <div class="kicker">资料分析 · 第 2 讲</div>
             <h2>乘法与乘方</h2>
             <p>从「会算」到「算得够快」：拆分、凑整、交叉相乘、百化分，以及平方表与连乘近似。</p>
             <ul class="tags">
@@ -591,8 +754,9 @@
           <a class="card" href="./summation/">
             <div class="card-top">
               <div class="num">03</div>
-              <div class="pages">19 页 · 交互版</div>
+              <div class="pages">24 页 · 交互版</div>
             </div>
+            <div class="kicker">资料分析 · 第 3 讲</div>
             <h2>多项连加</h2>
             <p>从「一项一项加」到「先凑整、再求和」：估量级、凑整配对、基准数，以及两组和比较与求平均。</p>
             <ul class="tags">
@@ -607,8 +771,9 @@
           <a class="card" href="./division/">
             <div class="card-top">
               <div class="num">04</div>
-              <div class="pages">19 页 · 交互版</div>
+              <div class="pages">26 页 · 交互版</div>
             </div>
+            <div class="kicker">资料分析 · 第 4 讲</div>
             <h2>除法估算</h2>
             <p>从「会除」到「除得准」：选项定精度、截位直除、化除为乘、分数比较，以及四类高频列式。</p>
             <ul class="tags">
@@ -619,35 +784,58 @@
             </ul>
             <span class="go">进入课件</span>
           </a>
-
-          <a class="card" href="./tuxing/">
-            <div class="card-top">
-              <div class="num">05</div>
-              <div class="pages">150 页 · 交互版</div>
-            </div>
-            <h2>图形推理</h2>
-            <p>从「靠感觉」到「按步骤」：数量规律扫描顺序 + 六面体折叠演示，用你自己的 130 道错题逐题验证。</p>
-            <ul class="tags">
-              <li>数量规律 56 题</li>
-              <li>六面体 12 题</li>
-              <li>可折叠演示</li>
-              <li>逐个数动画</li>
-            </ul>
-            <span class="go">进入课件</span>
-          </a>
         </div>
 
         <div class="order">
-          <span>速算建议顺序：<b>01 多项求差</b> → <b>02 乘法与乘方</b> → <b>03 多项连加</b> → <b>04 除法估算</b>　｜　<b>05 图形推理</b> 可独立学习</span>
+          <span>建议顺序：<b>01 多项求差</b> → <b>02 乘法与乘方</b> → <b>03 多项连加</b> → <b>04 除法估算</b></span>
           <span class="line"></span>
-          <span>每套约 45–60 分钟</span>
+          <span>每讲 45–60 分钟</span>
         </div>
       </div>
 
-      <div class="modules">
+      <a class="card feature" href="./tuxing/">
+        <div class="feature-main">
+          <div class="card-top">
+            <div class="num">05</div>
+            <div class="pages">34 页 · 交互版</div>
+          </div>
+          <div class="kicker">判断推理 · 图形推理</div>
+          <h2>图形推理</h2>
+          <p>先判类、再定向：把 130 道错题按 ABCD-S 归好类，用 10 道典型题讲透数量规律与六面体，六面体可现场折叠演示。</p>
+          <ul class="tags">
+            <li>ABCD-S 判断链</li>
+            <li>10 道典型题</li>
+            <li>六面体折叠演示</li>
+            <li>逐个数动画</li>
+          </ul>
+          <span class="go">进入课件</span>
+        </div>
+        <div class="feature-side">
+          <div class="stat"><b>130</b><span>道错题归成 8 类</span></div>
+          <div class="stat"><b>10</b><span>道典型题逐题精讲</span></div>
+          <div class="stat"><b class="sm">S / A / B / C / D</b><span>先判类，再数点线面素角</span></div>
+        </div>
+      </a>
+
+      <div class="modules three">
         <article class="card reserved">
           <div class="card-top">
-            <div class="num">02</div>
+            <div class="num code">M01</div>
+            <span class="badge">预留</span>
+          </div>
+          <h3>常识判断</h3>
+          <p>政治、法律、经济与科技人文的常考清单。</p>
+          <ul class="tags">
+            <li>政治法律</li>
+            <li>经济常识</li>
+            <li>科技人文</li>
+          </ul>
+          <span class="go">待上线</span>
+        </article>
+
+        <article class="card reserved">
+          <div class="card-top">
+            <div class="num code">M02</div>
             <span class="badge">预留</span>
           </div>
           <h3>言语理解与表达</h3>
@@ -662,7 +850,7 @@
 
         <article class="card reserved">
           <div class="card-top">
-            <div class="num">04</div>
+            <div class="num code">M03</div>
             <span class="badge">预留</span>
           </div>
           <h3>数量关系</h3>
@@ -671,21 +859,6 @@
             <li>工程行程</li>
             <li>排列组合</li>
             <li>容斥极值</li>
-          </ul>
-          <span class="go">待上线</span>
-        </article>
-
-        <article class="card reserved">
-          <div class="card-top">
-            <div class="num">05</div>
-            <span class="badge">预留</span>
-          </div>
-          <h3>常识判断</h3>
-          <p>政治、法律、经济与科技人文的常考清单。</p>
-          <ul class="tags">
-            <li>政治法律</li>
-            <li>经济常识</li>
-            <li>科技人文</li>
           </ul>
           <span class="go">待上线</span>
         </article>
@@ -704,24 +877,34 @@
 
       <div class="live">
         <div class="live-label">文章写作 · 已上线</div>
-        <a class="card" href="./shenlun-essay/">
-          <div class="card-top">
-            <div class="num">05</div>
-            <div class="pages">22 页 · 交互版</div>
+        <a class="card solo" href="./shenlun-essay/">
+          <div class="solo-main">
+            <div class="card-top">
+              <div class="num">05</div>
+              <div class="pages">22 页 · 交互版</div>
+            </div>
+            <div class="kicker">申论 · 第 5 题型</div>
+            <h2>大作文结构课</h2>
+            <p>开头、结尾、分论点三套可填空骨架：递进 / 转折 / 列举开头，从材料找分论点，六种收尾与规范词替换。</p>
+            <ul class="tags">
+              <li>开头三式</li>
+              <li>分论点五句</li>
+              <li>结尾金句</li>
+              <li>规范词</li>
+            </ul>
+            <span class="go">进入课件</span>
           </div>
-          <h2>大作文结构课</h2>
-          <p>开头、结尾、分论点三套可填空骨架：递进 / 转折 / 列举开头，从材料找分论点，六种收尾与规范词替换。</p>
-          <ul class="tags">
-            <li>开头三式</li>
-            <li>分论点五句</li>
-            <li>结尾金句</li>
-            <li>规范词</li>
-          </ul>
-          <span class="go">进入课件</span>
+          <ol class="solo-index">
+            <li class="cap">课程索引</li>
+            <li class="ix"><span>01</span>开头三式：递进 / 转折 / 列举</li>
+            <li class="ix"><span>02</span>分论点：从材料找，五句一组</li>
+            <li class="ix"><span>03</span>结尾：六种收尾 + 金句</li>
+            <li class="ix"><span>04</span>规范词替换：口语 → 书面</li>
+          </ol>
         </a>
       </div>
 
-      <div class="modules" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+      <div class="modules">
         <article class="card reserved">
           <div class="card-top">
             <div class="num">01</div>

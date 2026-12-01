@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="公考课件">
+  <rect width="64" height="64" rx="14" fill="#0f1a30"/>
+  <g>
+    <rect x="12" y="12" width="17" height="17" rx="4" fill="#e8a33d"/>
+    <rect x="35" y="12" width="17" height="17" rx="4" fill="#1a2a48" stroke="#3a5078" stroke-width="2"/>
+    <rect x="12" y="35" width="17" height="17" rx="4" fill="#1a2a48" stroke="#3a5078" stroke-width="2"/>
+    <rect x="35" y="35" width="17" height="17" rx="4" fill="#1a2a48" stroke="#3a5078" stroke-width="2"/>
+  </g>
+</svg>
